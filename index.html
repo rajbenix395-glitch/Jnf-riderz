@@ -1,0 +1,66 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050505"><title>Tiruppur Warriors — Rider Levels</title><link rel="manifest" href="manifest.webmanifest"><style>
+*{box-sizing:border-box}body{margin:0;background:#050505;color:#fff;font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh;background:radial-gradient(circle at 50% -10%,#3a2705,#050505 55%)}
+button,input,select{font:inherit}button{cursor:pointer}
+#splash{position:fixed;inset:0;z-index:50;background:linear-gradient(#0b1220,#050505 65%);overflow:hidden;display:grid;place-items:center;text-align:center;transition:opacity .6s}
+#splash:before{content:"";position:absolute;inset:auto -20% 0;height:55%;background:linear-gradient(160deg,transparent 40%,#162033 41%,#0a0f18 70%),linear-gradient(20deg,transparent 45%,#1d2b42 46%,#070b12 75%);clip-path:polygon(0 100%,0 55%,18% 30%,35% 58%,52% 18%,70% 55%,85% 28%,100% 60%,100% 100%);opacity:.9}
+.mist{position:absolute;inset:45% -20% auto;height:120px;background:radial-gradient(ellipse,#ffffff33,transparent 70%);filter:blur(18px);animation:mist 4s ease-in-out infinite alternate}@keyframes mist{to{transform:translateX(60px)}}
+.crest{width:210px;height:210px;border-radius:50%;border:8px solid #d4af37;background:radial-gradient(circle,#2a1c05,#000 70%);display:grid;place-items:center;box-shadow:0 0 70px #d4af3766,inset 0 0 40px #000;position:relative;z-index:2}
+.crest b{font-size:25px;letter-spacing:2px}.crest span{color:#f5c542;font-size:28px;font-weight:900;letter-spacing:3px}.crest small{letter-spacing:4px;color:#ddd}
+.dragon{position:absolute;z-index:3;font-size:190px;line-height:1;filter:drop-shadow(0 0 28px #ff6a00);animation:emerge 3.6s ease forwards;transform-origin:center}
+@keyframes emerge{0%{transform:scale(.15) translateY(80px);opacity:0}25%{opacity:1}45%{transform:scale(1.25) translateY(-55px)}70%{transform:scale(1.25) translateY(-55px)}100%{transform:scale(.15) translateY(80px);opacity:0}}
+.fire{position:absolute;z-index:4;top:48%;left:50%;width:24px;height:0;background:linear-gradient(#fff7ae,#ffb300,#ff3d00,transparent);border-radius:50%;filter:blur(3px) drop-shadow(0 0 35px #ff6a00);transform:translateX(-50%);animation:fire 3.6s ease forwards}
+@keyframes fire{0%,38%{height:0;opacity:0}50%,68%{height:300px;width:90px;opacity:1}82%,100%{height:0;opacity:0}}
+#splash p{position:absolute;bottom:42px;z-index:5;color:#f5c542;letter-spacing:3px;font-weight:700}
+header{text-align:center;padding:28px 18px 10px}.logo{width:118px;height:118px;margin:auto;border-radius:50%;border:5px solid #d4af37;background:radial-gradient(circle,#2a1c05,#000);display:grid;place-items:center;font-size:58px;box-shadow:0 0 45px #d4af3755}
+h1{margin:14px 0 0;font-size:34px;letter-spacing:2px}h1 em{color:#f5c542;font-style:normal}.sub{color:#bbb;letter-spacing:4px;font-size:12px}
+nav{display:flex;gap:10px;padding:18px;position:sticky;top:0;background:#050505dd;backdrop-filter:blur(12px);z-index:10}
+nav button{flex:1;padding:16px 6px;border-radius:18px;border:1px solid #6b5316;background:#141414;color:#fff;font-weight:800;font-size:16px}
+nav button.active{background:linear-gradient(135deg,#ffe082,#b8860b);color:#000}
+main{padding:6px 18px 120px;max-width:760px;margin:auto}section{display:none}section.active{display:block;animation:fade .35s}@keyframes fade{from{opacity:0;transform:translateY(12px)}}
+h2{font-size:30px}.card{border:1px solid #6b5316;border-radius:26px;padding:22px;margin:16px 0;background:linear-gradient(145deg,#1b1b1b,#080808);display:flex;align-items:center;gap:18px;box-shadow:0 18px 45px #000}
+.icon{font-size:64px;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff8,#0000 45%),var(--c);box-shadow:inset 0 -12px 24px #0009,0 10px 28px #000}
+.card h3{font-size:27px;margin:0}.card p{color:#ccc;font-size:17px}.pill{display:inline-block;background:#2a210c;color:#ffd54f;padding:7px 12px;border-radius:99px;font-weight:800;margin-right:6px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:20px;border:1px solid #554311;border-radius:22px;margin:12px 0;background:#111;font-size:20px}.rank{font-size:30px;color:#f5c542;font-weight:900}
+label{display:block;font-size:19px;font-weight:800;margin:22px 0 9px}input,select{width:100%;padding:18px;border-radius:18px;border:1px solid #77601f;background:#111;color:#fff;font-size:19px}
+.primary{width:100%;padding:20px;margin-top:26px;border:0;border-radius:20px;background:linear-gradient(135deg,#ffe082,#c99700);color:#000;font-size:21px;font-weight:900}
+#homeBtn{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:92px;height:92px;border-radius:50%;border:5px solid #d4af37;background:radial-gradient(circle,#332205,#000);color:#ffd54f;font-size:34px;box-shadow:0 0 45px #d4af3766;z-index:20;transition:transform .25s}
+#homeBtn:active{transform:translateX(-50%) scale(.9)}#homeBtn small{display:block;font-size:11px;letter-spacing:2px;font-weight:900}
+#toast{position:fixed;left:50%;bottom:130px;transform:translate(-50%,20px);background:#ffd54f;color:#000;padding:16px 22px;border-radius:99px;font-weight:900;opacity:0;transition:.3s;z-index:30}#toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{color:#aaa;font-size:19px;text-align:center;padding:35px}
+</style></head><body>
+<div id="splash" onclick="closeSplash()"><div class="mist"></div><div class="dragon">🐉</div><div class="fire"></div><div class="crest"><div><b>TIRUPPUR</b><br><span>WARRIORS</span><br><small>ROYAL ENFIELD</small></div></div><p>TAP TO SKIP</p></div>
+<header><div class="logo">🐉</div><h1>TIRUPPUR <em>WARRIORS</em></h1><div class="sub">RIDER LEVELS</div></header>
+<nav><button data-page="rewards" class="active">Rewards</button><button data-page="leaderboard">Leaderboard</button><button data-page="completed">Completed Ride</button></nav>
+<main>
+<section id="rewards" class="active"><h2>Reward System</h2><div id="levels"></div></section>
+<section id="leaderboard"><h2>Leaderboard</h2><div id="board"></div></section>
+<section id="completed"><h2>Completed Ride</h2><p style="color:#ccc;font-size:18px">Confirm a rider who completed the ride. The rider receives +100 points.</p>
+<label>Rider Name</label><input id="riderName" placeholder="Enter rider name" autocomplete="name">
+<label>Select Existing Rider</label><select id="riderSelect"><option value="">New rider</option></select>
+<button class="primary" onclick="completeRide()">Confirm Completed Ride · +100 Points</button></section>
+</main>
+<button id="homeBtn" onclick="go('rewards')">⌂<small>HOME</small></button><div id="toast"></div>
+<script>
+const LEVELS=[
+{name:'Bronze',animal:'Puma',icon:'🐆',points:0,color:'#b87333'},
+{name:'Silver',animal:'Snake',icon:'🐍',points:300,color:'#c0c0c0'},
+{name:'Gold',animal:'Tiger',icon:'🐅',points:600,color:'#f5c542'},
+{name:'Platinum',animal:'Eagle',icon:'🦅',points:1000,color:'#dfe7ee'},
+{name:'Diamond',animal:'Lion',icon:'🦁',points:1500,color:'#9be7ff'},
+{name:'Black Dragon',animal:'Dragon',icon:'🐉',points:2200,color:'#222'}];
+let riders=JSON.parse(localStorage.getItem('tw-riders')||'[]');
+function levelFor(p){let l=LEVELS[0];for(const x of LEVELS)if(p>=x.points)l=x;return l}
+function save(){localStorage.setItem('tw-riders',JSON.stringify(riders))}
+function render(){
+ levels.innerHTML=LEVELS.map((l,i)=>`<div class="card"><div class="icon" style="--c:${l.color}">${l.icon}</div><div><h3>${l.name} ${l.animal}</h3><p>Level ${i+1} · ${l.points}+ points</p><span class="pill">${Math.ceil(l.points/100)} rides</span></div></div>`).join('');
+ const sorted=[...riders].sort((a,b)=>b.points-a.points);
+ board.innerHTML=sorted.length?sorted.map((r,i)=>{const l=levelFor(r.points);return `<div class="row"><span><span class="rank">#${i+1}</span> ${r.name}<br><small style="color:#bbb">${l.icon} ${l.name} ${l.animal} · ${r.rides} rides</small></span><b>${r.points} pts</b></div>`}).join(''):'<div class="empty">No riders yet. Confirm the first completed ride.</div>';
+ riderSelect.innerHTML='<option value="">New rider</option>'+riders.map(r=>`<option>${r.name}</option>`).join('');
+}
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+function completeRide(){const name=(riderSelect.value||riderName.value).trim();if(!name)return toast('Enter rider name');let r=riders.find(x=>x.name.toLowerCase()===name.toLowerCase());const before=r?levelFor(r.points).name:'Bronze';if(!r){r={name,points:0,rides:0};riders.push(r)}r.points+=100;r.rides++;save();render();const after=levelFor(r.points);toast(after.name!==before?`LEVEL UP! ${r.name} is now ${after.name} ${after.animal}`:`+100 points for ${r.name}`);riderName.value='';riderSelect.value='';go('leaderboard')}
+function closeSplash(){const s=document.getElementById('splash');if(!s)return;s.style.opacity=0;setTimeout(()=>s.remove(),650)}
+setTimeout(closeSplash,3900);render();
+</script></body></html>
