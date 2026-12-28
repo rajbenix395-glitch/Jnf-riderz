@@ -50,8 +50,37 @@ label{display:block;font-size:19px;font-weight:800;margin:22px 0 9px}input,selec
 .spark{position:absolute;width:9px;height:9px;border-radius:2px;animation:spark 1.5s ease-out forwards}@keyframes spark{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 #homeBtn{animation:homePulse 2.4s ease-in-out infinite}@keyframes homePulse{50%{box-shadow:0 0 0 14px #d4af3722,0 0 60px #d4af3788}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+
+/* Professional cinematic opening */
+#splash{background:#000;transition:opacity .9s ease,transform .9s ease}
+#splash.closing{opacity:0;transform:scale(1.06)}
+.camera{position:absolute;inset:-6%;background:linear-gradient(#0a1424,#050505 68%);animation:cameraMove 5.2s cubic-bezier(.25,.7,.25,1) forwards;will-change:transform}
+@keyframes cameraMove{0%{transform:scale(1.18) translate(2%,2%)}45%{transform:scale(1.05) translate(-1%,-1%)}75%{transform:scale(1) translate(0,0)}100%{transform:scale(1.04) translate(0,-1%)}}
+.camera:before{content:"";position:absolute;inset:auto -20% 0;height:58%;background:linear-gradient(160deg,transparent 40%,#1a2a44 41%,#0a0f18 72%),linear-gradient(20deg,transparent 45%,#243653 46%,#070b12 78%);clip-path:polygon(0 100%,0 55%,16% 28%,34% 58%,50% 14%,68% 54%,84% 24%,100% 58%,100% 100%)}
+.camera:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 42%,#000c 100%)}
+.bar-top,.bar-bottom{position:absolute;left:0;right:0;height:9vh;background:#000;z-index:20;animation:letterbox 5.2s ease forwards}
+.bar-top{top:0}.bar-bottom{bottom:0}
+@keyframes letterbox{0%,72%{height:9vh}100%{height:0}}
+.vignette{position:absolute;inset:0;z-index:6;background:radial-gradient(ellipse at center,transparent 45%,#000d 100%);pointer-events:none}
+.crest{animation:crestReveal 5.2s ease forwards}
+@keyframes crestReveal{0%,18%{opacity:0;transform:scale(.72);filter:blur(8px)}34%,82%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:1;transform:scale(1.04)}}
+.wings{position:absolute;z-index:2;font-size:230px;letter-spacing:-90px;opacity:0;filter:drop-shadow(0 0 30px #000);animation:wings 5.2s ease forwards}
+@keyframes wings{0%,30%{opacity:0;transform:scale(.4) translateY(50px)}48%,72%{opacity:.92;transform:scale(1.15) translateY(-70px)}100%{opacity:0;transform:scale(.35) translateY(60px)}}
+.dragon{animation:emergePro 5.2s cubic-bezier(.2,.8,.25,1) forwards}
+@keyframes emergePro{0%,24%{transform:scale(.12) translateY(95px);opacity:0}38%{opacity:1}52%,74%{transform:scale(1.38) translateY(-72px)}88%,100%{transform:scale(.12) translateY(95px);opacity:0}}
+.eyes{position:absolute;z-index:5;top:31%;left:50%;transform:translateX(-50%);display:flex;gap:54px;opacity:0;animation:eyes 5.2s ease forwards}
+.eyes i{width:13px;height:13px;border-radius:50%;background:#ffb300;box-shadow:0 0 22px 8px #ff6a00}
+@keyframes eyes{0%,42%{opacity:0}52%,76%{opacity:1}90%,100%{opacity:0}}
+.fire{animation:firePro 5.2s ease forwards}
+@keyframes firePro{0%,50%{height:0;opacity:0}60%,76%{height:330px;width:96px;opacity:1}88%,100%{height:0;opacity:0}}
+.cine-title{position:absolute;z-index:8;bottom:15vh;left:0;right:0;text-align:center;opacity:0;animation:titleFade 5.2s ease forwards}
+.cine-title b{display:block;font-size:clamp(30px,8vw,54px);letter-spacing:6px;text-shadow:0 4px 30px #000}
+.cine-title span{display:block;color:#f5c542;font-size:clamp(30px,8vw,54px);font-weight:900;letter-spacing:10px;text-shadow:0 0 34px #d4af37}
+.cine-title small{letter-spacing:6px;color:#ddd}
+@keyframes titleFade{0%,62%{opacity:0;transform:translateY(22px)}80%,100%{opacity:1;transform:none}}
+#splash p{bottom:calc(9vh + 14px);z-index:21}
 </style></head><body>
-<div id="splash" class="shake" onclick="closeSplash()"><div class="stars"></div><div class="moon"></div><div class="mist"></div><div class="dragon">🐉</div><div class="fire"></div><div class="fire fire2"></div><div class="fire fire3"></div><div class="crest"><div><b>TIRUPPUR</b><br><span>WARRIORS</span><br><small>ROYAL ENFIELD</small></div></div><p>TAP TO SKIP</p></div>
+<div id="splash" class="shake" onclick="closeSplash()"><div class="camera"><div class="stars"></div><div class="moon"></div><div class="mist"></div></div><div class="wings">🪽🪽</div><div class="dragon">🐉</div><div class="eyes"><i></i><i></i></div><div class="fire"></div><div class="fire fire2"></div><div class="fire fire3"></div><div class="crest"><div><b>TIRUPPUR</b><br><span>WARRIORS</span><br><small>ROYAL ENFIELD</small></div></div><div class="cine-title"><b>TIRUPPUR</b><span>WARRIORS</span><small>RIDER LEVELS</small></div><div class="vignette"></div><div class="bar-top"></div><div class="bar-bottom"></div><p>TAP TO SKIP</p></div>
 <header><div class="logo">🐉</div><h1>TIRUPPUR <em>WARRIORS</em></h1><div class="sub">RIDER LEVELS</div></header>
 <nav><button data-page="rewards" class="active">Rewards</button><button data-page="leaderboard">Leaderboard</button><button data-page="completed">Completed Ride</button></nav>
 <main>
@@ -87,9 +116,9 @@ function go(id){document.querySelectorAll('section').forEach(s=>s.classList.togg
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
 function completeRide(){const name=(riderSelect.value||riderName.value).trim();if(!name)return toast('Enter rider name');let r=riders.find(x=>x.name.toLowerCase()===name.toLowerCase());const before=r?levelFor(r.points).name:'Bronze';if(!r){r={name,points:0,rides:0};riders.push(r)}r.points+=100;r.rides++;save();render();const after=levelFor(r.points);after.name!==before?celebrate(r,after):toast(`+100 points for ${r.name}`);riderName.value='';riderSelect.value='';go('leaderboard')}
-function closeSplash(){const s=document.getElementById('splash');if(!s)return;s.style.opacity=0;setTimeout(()=>s.remove(),650)}
+function closeSplash(){const s=document.getElementById('splash');if(!s)return;s.classList.add('closing');go('rewards');setTimeout(()=>s.remove(),920)}
 function celebrate(r,l){burstIcon.textContent=l.icon;celebrateText.textContent=`${r.name} is now ${l.name} ${l.animal} · ${r.points} points`;const c=document.getElementById('celebrate');c.classList.add('show');for(let i=0;i<42;i++){const sp=document.createElement('i');sp.className='spark';sp.style.left='50%';sp.style.top='45%';sp.style.background=['#ffd54f','#ff6a00','#fff','#9be7ff'][i%4];sp.style.setProperty('--x',(Math.random()*640-320)+'px');sp.style.setProperty('--y',(Math.random()*640-320)+'px');c.appendChild(sp);setTimeout(()=>sp.remove(),1600)}setTimeout(()=>c.classList.remove('show'),3200)}
 function bindTilt(){document.querySelectorAll('.card').forEach(card=>{const move=e=>{const b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;card.classList.add('tilted');card.style.transform=`perspective(750px) rotateY(${x*16}deg) rotateX(${-y*14}deg) translateY(-3px) scale(1.015)`};card.onpointermove=move;card.onpointerleave=()=>{card.classList.remove('tilted');card.style.transform=''}})}
 for(let i=0;i<22;i++){const e=document.createElement('i');e.className='ember';e.style.left=(Math.random()*96)+'%';e.style.animationDelay=(Math.random()*2.4)+'s';document.getElementById('splash')?.appendChild(e)}
-setTimeout(closeSplash,4500);render();
+setTimeout(closeSplash,5300);render();
 </script></body></html>
