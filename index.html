@@ -27,8 +27,31 @@ label{display:block;font-size:19px;font-weight:800;margin:22px 0 9px}input,selec
 #homeBtn:active{transform:translateX(-50%) scale(.9)}#homeBtn small{display:block;font-size:11px;letter-spacing:2px;font-weight:900}
 #toast{position:fixed;left:50%;bottom:130px;transform:translate(-50%,20px);background:#ffd54f;color:#000;padding:16px 22px;border-radius:99px;font-weight:900;opacity:0;transition:.3s;z-index:30}#toast.show{opacity:1;transform:translate(-50%,0)}
 .empty{color:#aaa;font-size:19px;text-align:center;padding:35px}
+
+.stars{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 12% 18%,#fff,transparent),radial-gradient(2px 2px at 82% 12%,#ffe082,transparent),radial-gradient(1.5px 1.5px at 35% 8%,#fff,transparent),radial-gradient(2px 2px at 65% 26%,#fff,transparent),radial-gradient(1.5px 1.5px at 92% 38%,#fff,transparent);animation:twinkle 1.6s ease-in-out infinite alternate}@keyframes twinkle{to{opacity:.35}}
+.moon{position:absolute;top:7%;right:10%;width:64px;height:64px;border-radius:50%;background:radial-gradient(circle at 38% 35%,#fffde7,#d8cf9f 65%,#8f875f);box-shadow:0 0 55px #fff8c9aa}
+.ember{position:absolute;bottom:8%;width:6px;height:6px;border-radius:50%;background:#ffb300;box-shadow:0 0 14px #ff6a00;animation:rise 2.8s ease-in infinite;z-index:4}@keyframes rise{to{transform:translateY(-62vh) translateX(30px);opacity:0}}
+#splash.shake .crest{animation:shake .5s 1.55s}@keyframes shake{25%{transform:translateX(-5px) rotate(-1deg)}55%{transform:translateX(5px) rotate(1deg)}80%{transform:translateX(-3px)}}
+.dragon{animation:emerge 4.2s cubic-bezier(.2,.8,.25,1) forwards;text-shadow:0 0 45px #ff6a00}
+.fire{animation:fire 4.2s ease forwards}.fire2{left:44%;transform:rotate(14deg);animation-delay:.08s;opacity:.75}.fire3{left:56%;transform:rotate(-14deg);animation-delay:.08s;opacity:.75}
+.card{position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .18s ease,box-shadow .18s;will-change:transform}
+.card:before{content:"";position:absolute;inset:-60% -20%;background:linear-gradient(115deg,transparent 42%,#ffffff38 50%,transparent 58%);transform:translateX(-70%) rotate(4deg);transition:transform .7s;pointer-events:none}
+.card:hover:before,.card.tilted:before{transform:translateX(70%) rotate(4deg)}
+.card:after{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 1px 0 #ffffff55,inset 0 -18px 32px #000c;pointer-events:none}
+.icon{transform:translateZ(34px);animation:floaty 3.2s ease-in-out infinite}@keyframes floaty{50%{transform:translateZ(34px) translateY(-6px) rotate(-2deg)}}
+.bar{height:13px;background:#262626;border:1px solid #554311;border-radius:99px;overflow:hidden;margin-top:13px;min-width:170px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c),#ffe082);box-shadow:0 0 16px var(--c);transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.progressText{font-size:14px;color:#ffd54f;font-weight:800;margin-top:7px}
+.medal{font-size:36px;filter:drop-shadow(0 5px 8px #000)}
+.row.top1{border-color:#f5c542;background:linear-gradient(145deg,#332505,#111);box-shadow:0 0 34px #f5c54244}
+#celebrate{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:#000a;text-align:center}
+#celebrate.show{display:grid}.burst{font-size:96px;animation:burst .8s cubic-bezier(.2,1.6,.4,1)}@keyframes burst{from{transform:scale(.2) rotate(-18deg);opacity:0}}
+#celebrate h2{color:#ffd54f;font-size:42px;margin:8px}#celebrate p{font-size:22px;font-weight:800}
+.spark{position:absolute;width:9px;height:9px;border-radius:2px;animation:spark 1.5s ease-out forwards}@keyframes spark{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+#homeBtn{animation:homePulse 2.4s ease-in-out infinite}@keyframes homePulse{50%{box-shadow:0 0 0 14px #d4af3722,0 0 60px #d4af3788}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 </style></head><body>
-<div id="splash" onclick="closeSplash()"><div class="mist"></div><div class="dragon">🐉</div><div class="fire"></div><div class="crest"><div><b>TIRUPPUR</b><br><span>WARRIORS</span><br><small>ROYAL ENFIELD</small></div></div><p>TAP TO SKIP</p></div>
+<div id="splash" class="shake" onclick="closeSplash()"><div class="stars"></div><div class="moon"></div><div class="mist"></div><div class="dragon">🐉</div><div class="fire"></div><div class="fire fire2"></div><div class="fire fire3"></div><div class="crest"><div><b>TIRUPPUR</b><br><span>WARRIORS</span><br><small>ROYAL ENFIELD</small></div></div><p>TAP TO SKIP</p></div>
 <header><div class="logo">🐉</div><h1>TIRUPPUR <em>WARRIORS</em></h1><div class="sub">RIDER LEVELS</div></header>
 <nav><button data-page="rewards" class="active">Rewards</button><button data-page="leaderboard">Leaderboard</button><button data-page="completed">Completed Ride</button></nav>
 <main>
@@ -39,6 +62,7 @@ label{display:block;font-size:19px;font-weight:800;margin:22px 0 9px}input,selec
 <label>Select Existing Rider</label><select id="riderSelect"><option value="">New rider</option></select>
 <button class="primary" onclick="completeRide()">Confirm Completed Ride · +100 Points</button></section>
 </main>
+<div id="celebrate" onclick="this.classList.remove('show')"><div><div class="burst" id="burstIcon">🐉</div><h2>LEVEL UP!</h2><p id="celebrateText"></p></div></div>
 <button id="homeBtn" onclick="go('rewards')">⌂<small>HOME</small></button><div id="toast"></div>
 <script>
 const LEVELS=[
@@ -52,15 +76,20 @@ let riders=JSON.parse(localStorage.getItem('tw-riders')||'[]');
 function levelFor(p){let l=LEVELS[0];for(const x of LEVELS)if(p>=x.points)l=x;return l}
 function save(){localStorage.setItem('tw-riders',JSON.stringify(riders))}
 function render(){
- levels.innerHTML=LEVELS.map((l,i)=>`<div class="card"><div class="icon" style="--c:${l.color}">${l.icon}</div><div><h3>${l.name} ${l.animal}</h3><p>Level ${i+1} · ${l.points}+ points</p><span class="pill">${Math.ceil(l.points/100)} rides</span></div></div>`).join('');
+ const top=riders.reduce((m,r)=>Math.max(m,r.points),0);
+ levels.innerHTML=LEVELS.map((l,i)=>{const next=LEVELS[i+1];const pct=l.points===0?100:Math.min(100,Math.round(top/l.points*100));const label=top>=l.points?'Unlocked by top rider':`${l.points-top} points to unlock`;return `<div class="card"><div class="icon" style="--c:${l.color}">${l.icon}</div><div style="flex:1"><h3>${l.name} ${l.animal}</h3><p>Level ${i+1} · ${l.points}+ points</p><span class="pill">${Math.ceil(l.points/100)} rides</span><div class="bar" style="--c:${l.color}"><i style="width:${pct}%"></i></div><div class="progressText">${pct}% · ${label}</div></div></div>`}).join('');
+ bindTilt();
  const sorted=[...riders].sort((a,b)=>b.points-a.points);
- board.innerHTML=sorted.length?sorted.map((r,i)=>{const l=levelFor(r.points);return `<div class="row"><span><span class="rank">#${i+1}</span> ${r.name}<br><small style="color:#bbb">${l.icon} ${l.name} ${l.animal} · ${r.rides} rides</small></span><b>${r.points} pts</b></div>`}).join(''):'<div class="empty">No riders yet. Confirm the first completed ride.</div>';
+ board.innerHTML=sorted.length?sorted.map((r,i)=>{const l=levelFor(r.points);const medal=['🥇','🥈','🥉'][i]||'';return `<div class="row ${i===0?'top1':''}"><span><span class="medal">${medal}</span> <span class="rank">#${i+1}</span> ${r.name}<br><small style="color:#bbb">${l.icon} ${l.name} ${l.animal} · ${r.rides} rides</small></span><b>${r.points} pts</b></div>`}).join(''):'<div class="empty">No riders yet. Confirm the first completed ride.</div>';
  riderSelect.innerHTML='<option value="">New rider</option>'+riders.map(r=>`<option>${r.name}</option>`).join('');
 }
 function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.page));
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
-function completeRide(){const name=(riderSelect.value||riderName.value).trim();if(!name)return toast('Enter rider name');let r=riders.find(x=>x.name.toLowerCase()===name.toLowerCase());const before=r?levelFor(r.points).name:'Bronze';if(!r){r={name,points:0,rides:0};riders.push(r)}r.points+=100;r.rides++;save();render();const after=levelFor(r.points);toast(after.name!==before?`LEVEL UP! ${r.name} is now ${after.name} ${after.animal}`:`+100 points for ${r.name}`);riderName.value='';riderSelect.value='';go('leaderboard')}
+function completeRide(){const name=(riderSelect.value||riderName.value).trim();if(!name)return toast('Enter rider name');let r=riders.find(x=>x.name.toLowerCase()===name.toLowerCase());const before=r?levelFor(r.points).name:'Bronze';if(!r){r={name,points:0,rides:0};riders.push(r)}r.points+=100;r.rides++;save();render();const after=levelFor(r.points);after.name!==before?celebrate(r,after):toast(`+100 points for ${r.name}`);riderName.value='';riderSelect.value='';go('leaderboard')}
 function closeSplash(){const s=document.getElementById('splash');if(!s)return;s.style.opacity=0;setTimeout(()=>s.remove(),650)}
-setTimeout(closeSplash,3900);render();
+function celebrate(r,l){burstIcon.textContent=l.icon;celebrateText.textContent=`${r.name} is now ${l.name} ${l.animal} · ${r.points} points`;const c=document.getElementById('celebrate');c.classList.add('show');for(let i=0;i<42;i++){const sp=document.createElement('i');sp.className='spark';sp.style.left='50%';sp.style.top='45%';sp.style.background=['#ffd54f','#ff6a00','#fff','#9be7ff'][i%4];sp.style.setProperty('--x',(Math.random()*640-320)+'px');sp.style.setProperty('--y',(Math.random()*640-320)+'px');c.appendChild(sp);setTimeout(()=>sp.remove(),1600)}setTimeout(()=>c.classList.remove('show'),3200)}
+function bindTilt(){document.querySelectorAll('.card').forEach(card=>{const move=e=>{const b=card.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;card.classList.add('tilted');card.style.transform=`perspective(750px) rotateY(${x*16}deg) rotateX(${-y*14}deg) translateY(-3px) scale(1.015)`};card.onpointermove=move;card.onpointerleave=()=>{card.classList.remove('tilted');card.style.transform=''}})}
+for(let i=0;i<22;i++){const e=document.createElement('i');e.className='ember';e.style.left=(Math.random()*96)+'%';e.style.animationDelay=(Math.random()*2.4)+'s';document.getElementById('splash')?.appendChild(e)}
+setTimeout(closeSplash,4500);render();
 </script></body></html>
